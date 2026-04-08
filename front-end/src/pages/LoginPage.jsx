@@ -1,10 +1,8 @@
 import { ErrorMessage, Field, Form, Formik } from "formik";
-import { Link } from "react-router-dom";
 import * as Yup from "yup";
 
-const SignupPage = () => {
+const LoginPage = () => {
   const validationSchema = Yup.object().shape({
-    name: Yup.string().required("Name is required"),
     email: Yup.string().email("Invalid email").required("Email is required"),
     password: Yup.string()
       .min(6, "Password must be at least 6 characters")
@@ -18,7 +16,7 @@ const SignupPage = () => {
     <div className="w-full font-inter h-dvh bg-[url('/imgs/regBg.png')] bg-center bg-cover size-full justify-center items-center text-gray-900">
       <div className="container w-full h-full flex items-center justify-center">
         <Formik
-          initialValues={{ name: "", email: "", password: "" }}
+          initialValues={{  email: "", password: "" }}
           validationSchema={validationSchema}
           onSubmit={handleSubmit}
         >
@@ -26,22 +24,11 @@ const SignupPage = () => {
             <div className="w-full flex flex-col items-center justify-center">
                 <img src="/imgs/logoCap.png" alt="logo" />
               <h1 className="text-3xl font-bold mb-5 uppercase text-center pb-3">
-                Sign up
+                Login
               </h1>
             </div>
             <div className="w-full py-1 flex flex-col gap-3 justify-center items-center">
-              <div className="w-full flex flex-col gap-1">
-                <Field
-                  name="name"
-                  placeholder="Enter your name..."
-                  className="w-full border p-2 rounded-lg focus:outline-none focus:border-0 focus:ring-2 focus:ring-firstOrange cursor-pointer"
-                />
-                <ErrorMessage
-                  name="name"
-                  component="div"
-                  className="text-red-500 text-sm"
-                />
-              </div>
+            
               <div className="w-full flex flex-col gap-1">
                 <Field
                   name="email"
@@ -71,7 +58,7 @@ const SignupPage = () => {
                 type="submit"
                 className="w-full bg-firstOrange cursor-pointer text-white p-2 rounded-lg hover:bg-firstOrange/90 duration-200 transition-colors"
               >
-                Sign up
+                login
               </button>
               <div className="w-full justify-center items-center flex py-3">
                 <span className="w-full bg-gray-900 h-px relative">
@@ -80,12 +67,7 @@ const SignupPage = () => {
                   </span>
                 </span>
               </div>
-              <Link
-                to="/"
-                className="w-full text-center bg-gray-900 cursor-pointer text-white p-2 rounded-lg hover:bg-gray-900/90 duration-200 transition-colors"
-              >
-                Login
-              </Link>
+              
             </div>
           </Form>
         </Formik>
@@ -94,4 +76,4 @@ const SignupPage = () => {
   );
 };
 
-export default SignupPage;
+export default LoginPage;
