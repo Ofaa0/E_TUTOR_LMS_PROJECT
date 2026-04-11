@@ -1,8 +1,14 @@
 import { ErrorMessage, Field, Form, Formik } from "formik";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import * as Yup from "yup";
+import supabase from "../supabase";
+import toast from "react-hot-toast";
 
 const SignupPage = () => {
+
+  const [loading , setLoading] = useState(false);
+  const [name , setName] = useState("");
   const validationSchema = Yup.object().shape({
     name: Yup.string().required("Name is required"),
     email: Yup.string().email("Invalid email").required("Email is required"),
@@ -10,8 +16,22 @@ const SignupPage = () => {
       .min(6, "Password must be at least 6 characters")
       .required("Password is required"),
   });
-  const handleSubmit = (values) => {
-    console.log(values);
+  const handleSubmit = async (values) => {
+    setName(values.name);
+    setLoading(true);
+    const { data, error } = await supabase.auth.signUp({
+      email: values.email,
+      password: values.password,
+    });
+    if(data?.user) {
+      console.log(data);
+      setLoading(false);
+      toast.success("Account created successfully! Please check your email!");
+    };
+    if (error) {
+      toast.error(error.message+", Please try again later !");
+      setLoading(false);
+    };
   };
 
   return (
@@ -24,7 +44,7 @@ const SignupPage = () => {
         >
           <Form className="lg:w-[40%] w-4/5 bg-white border p-5 rounded-lg shadow-lg">
             <div className="w-full flex flex-col items-center justify-center">
-                <img src="/imgs/logoCap.png" alt="logo" />
+              <img src="/imgs/logoCap.png" alt="logo" />
               <h1 className="text-3xl font-bold mb-5 uppercase text-center pb-3">
                 Sign up
               </h1>
@@ -69,9 +89,10 @@ const SignupPage = () => {
               </div>
               <button
                 type="submit"
+                disabled={loading}
                 className="w-full bg-firstOrange cursor-pointer text-white p-2 rounded-lg hover:bg-firstOrange/90 duration-200 transition-colors"
               >
-                Sign up
+                {loading ? "Loading..." : "Sign up"}
               </button>
               <div className="w-full justify-center items-center flex py-3">
                 <span className="w-full bg-gray-900 h-px relative">
