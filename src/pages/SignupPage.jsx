@@ -4,11 +4,12 @@ import { Link } from "react-router-dom";
 import * as Yup from "yup";
 import supabase from "../supabase";
 import toast from "react-hot-toast";
+import { VscEye, VscEyeClosed } from "react-icons/vsc";
 
 const SignupPage = () => {
-
-  const [loading , setLoading] = useState(false);
-  const [name , setName] = useState("");
+  const [showPass, setShowPass] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [name, setName] = useState("");
   const validationSchema = Yup.object().shape({
     name: Yup.string().required("Name is required"),
     email: Yup.string().email("Invalid email").required("Email is required"),
@@ -23,15 +24,15 @@ const SignupPage = () => {
       email: values.email,
       password: values.password,
     });
-    if(data?.user) {
+    if (data?.user) {
       console.log(data);
       setLoading(false);
       toast.success("Account created successfully! Please check your email!");
-    };
+    }
     if (error) {
-      toast.error(error.message+", Please try again later !");
+      toast.error(error.message + ", Please try again later !");
       setLoading(false);
-    };
+    }
   };
 
   return (
@@ -75,12 +76,29 @@ const SignupPage = () => {
                 />
               </div>
               <div className="w-full flex flex-col gap-1">
-                <Field
-                  name="password"
-                  type="password"
-                  placeholder="Enter your password..."
-                  className="w-full border p-2 rounded-lg focus:outline-none focus:border-0 focus:ring-2 focus:ring-firstOrange cursor-pointer"
-                />
+                <div className="relative w-full h-fit">
+                  <Field
+                    type={showPass ? "text" : "password"}
+                    name="password"
+                    placeholder="Enter your new password..."
+                    className="w-full border p-2 rounded-lg focus:outline-none focus:border-0 focus:ring-2 focus:ring-firstOrange cursor-pointer"
+                  />
+                  {showPass ? (
+                    <VscEye
+                      onClick={() => {
+                        setShowPass(!showPass);
+                      }}
+                      className="absolute top-1/2 right-2 -translate-y-1/2 z-30 cursor-pointer text-2xl"
+                    />
+                  ) : (
+                    <VscEyeClosed
+                      onClick={() => {
+                        setShowPass(!showPass);
+                      }}
+                      className="absolute top-1/2 right-2 -translate-y-1/2 z-30 cursor-pointer text-2xl"
+                    />
+                  )}
+                </div>
                 <ErrorMessage
                   name="password"
                   component="div"
