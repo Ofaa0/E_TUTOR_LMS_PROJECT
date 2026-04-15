@@ -8,3 +8,7 @@
   --color-firstOrange: #ff6636;
   --color-secondOrange: #ffeee8;
 }
+
+.flex-center {
+  @apply flex justify-center items-center;
+}

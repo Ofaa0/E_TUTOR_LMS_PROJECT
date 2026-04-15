@@ -1,9 +1,11 @@
-import React from 'react'
+import HeroSection from "../sections/HeroSection";
 
 const HomePage = () => {
   return (
-    <div className='w-full h-dvh bg-yellow-600'>HomePage</div>
-  )
-}
+    <>
+      <HeroSection />
+    </>
+  );
+};
 
-export default HomePage
+export default HomePage;
