@@ -6,10 +6,12 @@ import { Toaster } from "react-hot-toast";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 
+
+
 function App() {
   return (
     <>
-      <main className="w-full h-screen flex items-center justify-center overflow-hidden">
+      <main className="w-full h-screen flex items-center justify-center overflow-x-hidden">
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<LoginPage />} />
@@ -17,6 +19,8 @@ function App() {
             <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route path="/reset-password" element={<ResetPassword />} />
             <Route path="/home" element={<HomePage />} />
+
+        
           </Routes>
         </BrowserRouter>
         <Toaster position="top-center" reverseOrder={false} />
